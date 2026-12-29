@@ -1,19 +1,39 @@
-# taf-orthofinder
+# OrthoFinder
 
-TAFFISH tool packaging for [OrthoFinder](https://github.com/OrthoFinder/OrthoFinder):
-orthogroups, orthologs, gene/species trees and comparative-genomics statistics
-from per-species protein FASTA files.
+OrthoFinder identifies orthologs across species and infers gene and species trees from protein sequences.
 
-- Package: `orthofinder 3.2-r2`; installed command: `taf-orthofinder`.
-- Image: `ghcr.io/taffish/orthofinder:3.2-r2`.
-- Declared platforms: `linux/amd64,linux/arm64`.
-- Packaging license: Apache-2.0; upstream license files remain unchanged.
-- Upstream: official [v3.2](https://github.com/OrthoFinder/OrthoFinder/releases/tag/v3.2),
-  commit `c2142b862aea0ea8cfad71a32764572e4b086aa6`.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-## Install and run
+**TAFFISH Tool** · `orthofinder` · `3.2-r2` · [Upstream](https://orthofinder.github.io/OrthoFinder/) · [TAFFISH Hub](https://taffish.github.io/en/apps/orthofinder/3.2-r2/)
 
-After this version is published and indexed:
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install orthofinder 3.2-r2
+```
+
+## Quick Start
+
+In a project path without spaces, put one protein FASTA per species in `proteomes/`; `results/` must not exist yet.
+
+```sh
+taf-orthofinder-v3.2-r2 -f proteomes -t 8 -a 2 -o results
+```
+
+Find the per-species tables in `Orthologs/` inside the new `results/Results_*` directory.
+
+## Usage
+
+### Install and run
+
+Install this release from TAFFISH Hub:
 
 ```sh
 taf update
@@ -59,7 +79,17 @@ arbitrary shell characters (such as quotes, dollar signs or backticks), and it
 cannot bypass upstream's analysis-output/core whitespace restriction. Rename
 such paths or copy inputs into a whitespace-free project directory instead.
 
-## Version 3.2 output and restart changes
+### TAFFISH help
+
+```sh
+taf-orthofinder-v3.2-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/orthofinder/3.2-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Version 3.2 output and restart changes
 
 The default now writes compressed per-species `Orthologs/SPECIES.tsv.gz`.
 The old `Orthologues/` spelling has changed to `Orthologs/`; downstream code
@@ -99,7 +129,28 @@ and its state/metadata. `split_ortholog_files` skips existing pairwise files
 unless `--force` is explicitly supplied; alignment/FASTA utilities can replace
 their own outputs, so prefer separate destinations.
 
-## Runtime and dependency choices
+## Technical Details
+
+Release: [v3.2-r2](https://github.com/taffish/orthofinder/tree/v3.2-r2) · [Package manifest](https://github.com/taffish/orthofinder/blob/ab15dac716e37e38863c2a17243175311f3b7a23/taffish.toml) · Image: `ghcr.io/taffish/orthofinder:3.2-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH tool packaging for [OrthoFinder](https://github.com/OrthoFinder/OrthoFinder):
+orthogroups, orthologs, gene/species trees and comparative-genomics statistics
+from per-species protein FASTA files.
+
+- Package: `orthofinder 3.2-r2`; installed command: `taf-orthofinder`.
+- Image: `ghcr.io/taffish/orthofinder:3.2-r2`.
+- Declared platforms: `linux/amd64,linux/arm64`.
+- Packaging license: Apache-2.0; upstream license files remain unchanged.
+- Upstream: official [v3.2](https://github.com/OrthoFinder/OrthoFinder/releases/tag/v3.2),
+  commit `c2142b862aea0ea8cfad71a32764572e4b086aa6`.
+
+</details>
+
+<details>
+<summary>Runtime and dependency choices</summary>
 
 The existing Python 3.12 Bookworm source-install strategy is retained.
 The official sdist is verified against SHA256
@@ -151,7 +202,10 @@ can only use installed executables; `--config FILE` does not install programs.
 Full datasets, benchmarks and all alternative scientific methods are not
 validated by the tiny packaging checks.
 
-## Resources and shared use
+</details>
+
+<details>
+<summary>Resources and shared use</summary>
 
 The released CLI does not download reference databases or models.
 Proteomes, optional species tree/config files,
@@ -171,7 +225,10 @@ separate writable output/project directory. Do not concurrently mutate a shared
 core run or restart someone else's results. Input-data licensing belongs to the
 chosen dataset; the software license does not grant rights to arbitrary inputs.
 
-## Backends and GUI boundary
+</details>
+
+<details>
+<summary>Backends and GUI boundary</summary>
 
 The wrapper automatically binds the current working directory for all three
 backends. Docker uses your UID/GID; Podman additionally uses keep-id; Apptainer
@@ -199,7 +256,10 @@ it as a supported 3.2 GUI. PyQt6 belongs to the upstream docs extra, not the
 released CLI. Stable outputs are tables, FASTAs and trees; browser/service
 lifecycle checks are N/A for this public surface, not a claimed GUI PASS.
 
-## Testing and local development
+</details>
+
+<details>
+<summary>Testing and local development</summary>
 
 ```sh
 taf check
@@ -234,8 +294,10 @@ bytes on ARM64. Source archives, Python build inputs and build caches are absent
 from the runtime image. Smoke timeouts now preserve captured partial output and
 replay bounded stage diagnostics; successful execution and manifest commands
 are unchanged. These packaging checks do not replace production-dataset
-scientific validation. This revision has not been published; public installation
-and Index acceptance remain post-publication checks.
+scientific validation. This revision is published and indexed.
+The local checks do not establish that a public installation was tested.
+
+</details>
 
 ## Troubleshooting
 
@@ -248,7 +310,11 @@ and Index acceptance remain post-publication checks.
 - Memory/process limits: reduce `-t/-a`; keep enough writable scratch and output
   space. The default analysis-thread count changed in upstream 3.2.
 
-## License and citation
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0.
 
 The sdist's top-level LICENSE is GPLv3 and several source headers are GPLv3,
 while its pyproject metadata says `LGPL-3.0-only`. These upstream declarations
@@ -263,3 +329,7 @@ Cite the upstream OrthoFinder papers as appropriate:
 2022 [SHOOT](https://doi.org/10.1186/s13059-022-02652-8), and
 2026 [OrthoFinder in Nature Methods](https://doi.org/10.1038/s41592-026-03126-6),
 plus [STAG](https://doi.org/10.1101/267914) when applicable.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
