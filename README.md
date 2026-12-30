@@ -8,6 +8,16 @@ OrthoFinder identifies orthologs across species and infers gene and species tree
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+OrthoFinder 3.2 defaults to `orthofinder` for orthology inference. Name an individual utility after the launcher or use `orthofinder-utils` to see the available utilities.
+
+- **Transcripts** — `primary_transcript` and `ncbi_primary_transcript` select representative transcripts.
+- **Trees and alignments** — `make_ultrametric`, `convert_orthofinder_tree_ids` and `species_tree_alignment` handle tree and alignment files.
+- **Orthogroups and orthologs** — `orthogroup_gene_count`, `split_ortholog_files`, `create_hog_fastas` and `mcl_orthogroup_sequences` export counts, tables and sequences.
+
+The stable release has no HTML preview. IQ-TREE 3, RAxML-NG and VeryFastTree are separate. Use new paths without spaces because utilities can overwrite existing files.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
