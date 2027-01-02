@@ -2,9 +2,14 @@
 
 OrthoFinder identifies orthologs across species and infers gene and species trees from protein sequences.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+OrthoFinder is developed by the [OrthoFinder project](https://orthofinder.github.io/OrthoFinder/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `orthofinder` · `3.2-r2` · [Upstream](https://orthofinder.github.io/OrthoFinder/) · [TAFFISH Hub](https://taffish.github.io/en/apps/orthofinder/3.2-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `orthofinder` · `3.2-r2`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/orthofinder/3.2-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/orthofinder) and [GHCR](https://github.com/taffish/orthofinder/pkgs/container/orthofinder).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
