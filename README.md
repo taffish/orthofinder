@@ -8,7 +8,7 @@ OrthoFinder is developed by the [OrthoFinder project](https://orthofinder.github
 
 **TAFFISH Tool** · `orthofinder` · `3.2-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/orthofinder/3.2-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/orthofinder/3.2-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/orthofinder) and [GHCR](https://github.com/taffish/orthofinder/pkgs/container/orthofinder).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
